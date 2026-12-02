@@ -6,23 +6,22 @@ import path from "node:path"
 const app = express()
 const PORT = process.env.PORT || 3000
 
-app.use(express.static (path.join(import.meta.dirname,'../frontend/public'))) // automatically serve public files
 app.use(express.urlencoded({extended:true})) // able to parse req body
 app.use(express.json()) // Allows backend to receive JSON quests ex: fetch()
 
 // Routers
-import signinRouter from "./routes/signupRouter.js"
-import loginRouter from "./routes/loginRouter.js"
+import authRouter from "./routes/authRouter.js"
 
-app.use(["/sign_in","/signin"],signinRouter)
-app.use("/login",loginRouter)
+
+app.use("/",authRouter)
+app.use(express.static (path.join(import.meta.dirname,'../frontend/public'))) // automatically serve public files
+
 
 // Error Handling
 app.use((e, req,res, next) => {
 
     console.error(e)
-    res.status(500).send(
-        `Server Error: ${e.message}`
+    res.status(500).send("Internal Server Error"
     )
 
 })
