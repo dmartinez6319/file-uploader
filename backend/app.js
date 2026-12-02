@@ -11,6 +11,11 @@ app.use(express.urlencoded({extended:true})) // able to parse req body
 app.use(express.json()) // Allows backend to receive JSON quests ex: fetch()
 
 // Routers
+import signinRouter from "./routes/signupRouter.js"
+import loginRouter from "./routes/loginRouter.js"
+
+app.use(["/sign_in","/signin"],signinRouter)
+app.use("/login",loginRouter)
 
 // Error Handling
 app.use((e, req,res, next) => {
