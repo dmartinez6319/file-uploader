@@ -15,7 +15,7 @@ datasource db {
 model User {
   id      Int      @id @default(autoincrement())
   email   String   @unique
-  name    String?
+  name    String   @unique
   folders Folder[]
   role    Role     @default(USER)
 }

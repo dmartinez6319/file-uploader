@@ -3,6 +3,8 @@
  * @param {import("express").Response} res
  */
 
+import passport from "../config/passport.js"
+
 import path from "node:path"
 
 export const getLoginPage = (req,res) => {
@@ -21,9 +23,12 @@ export const signup = (req,res) => {
 
 }
 
-export const login = (req,res) => {
+export const login =  passport.authenticate("local",{
+    successRedirect: "/",
+    failureRedirect: "/",
+    failureMessage: true
+})
 
-}
 
 export const logout = (req, res) => {
 

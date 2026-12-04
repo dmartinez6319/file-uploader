@@ -2,6 +2,7 @@ import "dotenv/config"
 import { prisma } from "./lib/prisma.js";
 import  express from "express"
 import path from "node:path"
+import passport from "passport";
 
 const app = express()
 const PORT = process.env.PORT || 3000
