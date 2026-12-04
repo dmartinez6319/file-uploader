@@ -2,7 +2,8 @@ import "dotenv/config"
 import { prisma } from "./lib/prisma.js";
 import  express from "express"
 import path from "node:path"
-import passport from "passport";
+import passport from "./config/passport.js";
+import session from "express-session"
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -10,8 +11,19 @@ const PORT = process.env.PORT || 3000
 app.use(express.urlencoded({extended:true})) // able to parse req body
 app.use(express.json()) // Allows backend to receive JSON quests ex: fetch()
 
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false
+}))
+
+
+app.use(passport.initialize());
+app.use(passport.session());
+
 // Routers
 import authRouter from "./routes/authRouter.js"
+
 
 
 app.use("/",authRouter)

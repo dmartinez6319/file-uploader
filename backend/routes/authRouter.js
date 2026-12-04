@@ -1,7 +1,10 @@
 import {Router} from "express"
 const router = Router()
 
-import {getLoginPage, getSignupPage, login, logout, signup} from "../controllers/authController.js"
+import {getCurrentUser, getLoginPage, getSignupPage, login, logout, signup} from "../controllers/authController.js"
+
+// user info router
+router.get("/api/user",getCurrentUser)
 
 // login router
 

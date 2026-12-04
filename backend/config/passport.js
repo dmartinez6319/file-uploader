@@ -1,6 +1,7 @@
-import passport, { use } from "passport";
+import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local"; // alias as to refer to Strategy as localstrategy
 import { prisma } from "../lib/prisma.js";
+import bcrypt from "bcryptjs"
 
 // done tells passport the result of the strategy auth attempt (null,user) = sucess, (e) = error
 

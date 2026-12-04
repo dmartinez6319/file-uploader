@@ -3,9 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Sign Up</title>
 </head>
 <body>
-    sign in
+    <nav>
+        <div>
+            <a href="/">Home</a>
+        </div>
+        <div>
+            <a href="/login">Log in</a>
+            <a href="/sign_up">Sign Up</a>
+        </div>
+    </nav>
+    <div>
+        <div>
+            <form action="/sign_up" method="post">
+                <div>
+                    <label for="username">Username</label>
+                    <input type="text" required name="username">
+                </div>
+                <div>
+                    <label for="email">Email</label>
+                    <input type="email" required name="email">
+                </div>
+                <div>
+                    <label for="password">Password</label>
+                    <input type="password" required name="password">
+                </div>
+                <div>
+                    <label for="confirmPassword">Password confirmation</label>
+                    <input type="password" name="confirmPassword">
+                </div>
+                <button>Sign up</button>
+            </form>
+        </div>
+    </div>
+    <footer></footer>
 </body>
 </html>

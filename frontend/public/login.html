@@ -3,9 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Log in</title>
 </head>
 <body>
-    log in here
+    <nav>
+        <div>
+            <a href="/">Home</a>
+        </div>
+        <div>
+            <a href="/login">Log in</a>
+            <a href="/sign_up">Sign Up</a>
+        </div>
+    </nav>
+    <div>
+        <div>
+            <form action="/login" method="post">
+                <div>
+                    <label for="username">Username</label>
+                    <input type="text" required name="username">
+                </div>
+                <div>
+                    <label for="password">Password</label>
+                    <input type="password" required name="password">
+                </div>
+                <button>Log in</button>
+            </form>
+        </div>
+    </div>
+    <footer></footer>
 </body>
 </html>

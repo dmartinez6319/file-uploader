@@ -1178,6 +1178,7 @@ export namespace Prisma {
     id: number | null
     email: string | null
     name: string | null
+    password: string | null
     role: $Enums.Role | null
   }
 
@@ -1185,6 +1186,7 @@ export namespace Prisma {
     id: number | null
     email: string | null
     name: string | null
+    password: string | null
     role: $Enums.Role | null
   }
 
@@ -1192,6 +1194,7 @@ export namespace Prisma {
     id: number
     email: number
     name: number
+    password: number
     role: number
     _all: number
   }
@@ -1209,6 +1212,7 @@ export namespace Prisma {
     id?: true
     email?: true
     name?: true
+    password?: true
     role?: true
   }
 
@@ -1216,6 +1220,7 @@ export namespace Prisma {
     id?: true
     email?: true
     name?: true
+    password?: true
     role?: true
   }
 
@@ -1223,6 +1228,7 @@ export namespace Prisma {
     id?: true
     email?: true
     name?: true
+    password?: true
     role?: true
     _all?: true
   }
@@ -1317,6 +1323,7 @@ export namespace Prisma {
     id: number
     email: string
     name: string
+    password: string
     role: $Enums.Role
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
@@ -1343,6 +1350,7 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     name?: boolean
+    password?: boolean
     role?: boolean
     folders?: boolean | User$foldersArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1352,6 +1360,7 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     name?: boolean
+    password?: boolean
     role?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -1359,6 +1368,7 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     name?: boolean
+    password?: boolean
     role?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -1366,10 +1376,11 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     name?: boolean
+    password?: boolean
     role?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "role", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "password" | "role", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     folders?: boolean | User$foldersArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1386,6 +1397,7 @@ export namespace Prisma {
       id: number
       email: string
       name: string
+      password: string
       role: $Enums.Role
     }, ExtArgs["result"]["user"]>
     composites: {}
@@ -1814,6 +1826,7 @@ export namespace Prisma {
     readonly id: FieldRef<"User", 'Int'>
     readonly email: FieldRef<"User", 'String'>
     readonly name: FieldRef<"User", 'String'>
+    readonly password: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'Role'>
   }
     
@@ -4517,6 +4530,7 @@ export namespace Prisma {
     id: 'id',
     email: 'email',
     name: 'name',
+    password: 'password',
     role: 'role'
   };
 
@@ -4647,6 +4661,7 @@ export namespace Prisma {
     id?: IntFilter<"User"> | number
     email?: StringFilter<"User"> | string
     name?: StringFilter<"User"> | string
+    password?: StringFilter<"User"> | string
     role?: EnumRoleFilter<"User"> | $Enums.Role
     folders?: FolderListRelationFilter
   }
@@ -4655,6 +4670,7 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
+    password?: SortOrder
     role?: SortOrder
     folders?: FolderOrderByRelationAggregateInput
   }
@@ -4666,6 +4682,7 @@ export namespace Prisma {
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
+    password?: StringFilter<"User"> | string
     role?: EnumRoleFilter<"User"> | $Enums.Role
     folders?: FolderListRelationFilter
   }, "id" | "email" | "name">
@@ -4674,6 +4691,7 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
+    password?: SortOrder
     role?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
@@ -4689,6 +4707,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"User"> | number
     email?: StringWithAggregatesFilter<"User"> | string
     name?: StringWithAggregatesFilter<"User"> | string
+    password?: StringWithAggregatesFilter<"User"> | string
     role?: EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
   }
 
@@ -4817,6 +4836,7 @@ export namespace Prisma {
   export type UserCreateInput = {
     email: string
     name: string
+    password: string
     role?: $Enums.Role
     folders?: FolderCreateNestedManyWithoutCreatorInput
   }
@@ -4825,6 +4845,7 @@ export namespace Prisma {
     id?: number
     email: string
     name: string
+    password: string
     role?: $Enums.Role
     folders?: FolderUncheckedCreateNestedManyWithoutCreatorInput
   }
@@ -4832,6 +4853,7 @@ export namespace Prisma {
   export type UserUpdateInput = {
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     folders?: FolderUpdateManyWithoutCreatorNestedInput
   }
@@ -4840,6 +4862,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     folders?: FolderUncheckedUpdateManyWithoutCreatorNestedInput
   }
@@ -4848,12 +4871,14 @@ export namespace Prisma {
     id?: number
     email: string
     name: string
+    password: string
     role?: $Enums.Role
   }
 
   export type UserUpdateManyMutationInput = {
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
   }
 
@@ -4861,6 +4886,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
   }
 
@@ -5026,6 +5052,7 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
+    password?: SortOrder
     role?: SortOrder
   }
 
@@ -5037,6 +5064,7 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
+    password?: SortOrder
     role?: SortOrder
   }
 
@@ -5044,6 +5072,7 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
+    password?: SortOrder
     role?: SortOrder
   }
 
@@ -5508,6 +5537,7 @@ export namespace Prisma {
   export type UserCreateWithoutFoldersInput = {
     email: string
     name: string
+    password: string
     role?: $Enums.Role
   }
 
@@ -5515,6 +5545,7 @@ export namespace Prisma {
     id?: number
     email: string
     name: string
+    password: string
     role?: $Enums.Role
   }
 
@@ -5564,6 +5595,7 @@ export namespace Prisma {
   export type UserUpdateWithoutFoldersInput = {
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
   }
 
@@ -5571,6 +5603,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
   }
 
