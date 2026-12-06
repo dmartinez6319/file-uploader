@@ -2,6 +2,22 @@ import {Router} from "express"
 const router = Router()
 
 import {getCurrentUser, getLoginPage, getSignupPage, login, logout, signup} from "../controllers/authController.js"
+import passport from "../config/passport.js"
+
+// handle google oauth requests
+router.get("/auth/google", 
+    passport.authenticate("google", {
+        scope: ["profile","email"]
+    })
+)
+
+// handle authentication requests sent back from google
+router.get("/auth/google/callback",
+    passport.authenticate("google",{
+        successRedirect: "/",
+        failureRedirect: "/login"
+    })
+)
 
 // user info router
 router.get("/api/user",getCurrentUser)

@@ -13,12 +13,13 @@ datasource db {
 }
 
 model User {
-  id       Int      @id @default(autoincrement())
-  email    String   @unique
-  name     String   @unique
-  password String
-  folders  Folder[]
-  role     Role     @default(USER)
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String   @unique
+  password  String?
+  google_id String?  @unique
+  folders   Folder[]
+  role      Role     @default(USER)
 }
 
 model Folder {
