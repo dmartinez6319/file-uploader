@@ -4,6 +4,8 @@
  */
 
 import {prisma} from "../lib/prisma.js"
+import { unlink } from "node:fs/promises"
+
 
 export const getFile = (req,res,next) => {
 
@@ -19,27 +21,66 @@ export const getFile = (req,res,next) => {
 
 export const downloadFile = (req,res,next) => {
 
+    console.log(req.file)
+    console.log(req.file.storage_path)
     res.download(req.file.storage_path,req.file.name)
 
 }
 
 export const uploadFile = async (req,res,next) => {
 
-    const fileName = req.body.name
-    const mimeType = req.body.mime_type
+    if (!req.file) {
+        return res.status(400).json({message: "No file uploaded"})
+    }
 
-    const file = await prisma.file.create({
+    console.log(req.file)
+
+    let file
+
+    try {
+
+        file = await prisma.file.create({
         data: {
             folder_id: req.folder.id,
-            mime_type: mimeType,
-            name: fileName
-        }
-    })
+            mime_type: req.file.mimetype,
+            name: req.file.originalname,
+            storage_path: req.file.path,
+            size: req.file.size
 
-    res.status(204).end()
+        }
+        })
+
+    } catch (e) {
+
+        try {
+            await unlink(req.file.path)
+        } catch (cleanupError) {
+            console.error("Failed to remove uploaded file", cleanupError)
+        }
+
+        return next(e)
+
+    }
+
+            res.status(201).json({
+            id: file.id,
+            name: file.name,
+            mime_type: file.mime_type,
+            size: file.size,
+            created_at: file.created_at
+        })
+
 }
 
 export const deleteFile = async (req,res,next) => {
+
+    try {
+        await unlink(req.file.storage_path)
+    } catch (e) {
+        if (e.code !== "ENOENT") {
+            throw e
+        }
+    }
 
     const file = await prisma.file.delete({
         where: {
