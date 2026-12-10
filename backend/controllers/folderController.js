@@ -6,7 +6,25 @@
 import {prisma} from "../lib/prisma.js"
 
 // GET Method
-export const getFolder = (req,res) => {
+export const getFolder = async (req,res,next) => {
+
+    try {
+
+
+        const folder = await prisma.folder.findUnique({
+            where: {
+                id: req.folder.id
+            },
+            include: {
+                files: true
+            }
+        })
+
+        return res.status(200).json(folder)
+
+    } catch (e) {
+        return next(e)
+    }
 
 }
 
@@ -50,11 +68,44 @@ export const createFolder = async (req,res,next) => {
 }
 
 // DELETE method
-export const deleteFolder = (req,res) => {
+export const deleteFolder = async (req,res,next) => {
+
+    try {
+
+        const folder = await prisma.folder.delete({
+            where: {
+                id: req.folder.id // use the folder that is verified in the requireFolderOwner instead of trusting a folder id from the client
+            }
+        })
+
+        return res.status(204).end()
+
+    } catch (e) {
+        return next(e)
+    }
 
 }
 
 // PATCH method
-export const renameFolder = (req,res) => {
+export const renameFolder = async (req,res,next) => {
+
+    try {
+
+        const newName = req.body.name
+
+        const folder = await prisma.folder.update({
+            where: {
+                id: req.folder.id
+            },
+            data: {
+                name: newName
+            }
+        })
+
+        res.status(200).json(folder)
+
+    } catch (e) {
+        return next(e)
+    }
 
 }
