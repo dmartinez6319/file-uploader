@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { createFolder, deleteFolder, getAllUserFolders, getFolder, renameFolder } from "../controllers/folderController.js";
 import {requireAuth, requireFolderOwner} from "../middleware/auth.js"
+import { uploadFile } from "../controllers/filesController.js";
 const router = Router()
 
 // GET
@@ -15,6 +16,9 @@ router.get("/", requireAuth, getAllUserFolders)
 
 // create folder
 router.post("/",requireAuth,createFolder)
+
+// upload file into folder
+router.post("/:id/files",requireAuth,requireFolderOwner,uploadFile)
 
 // PATCH
 

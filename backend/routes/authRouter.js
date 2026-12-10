@@ -14,7 +14,7 @@ router.get("/auth/google",
 // handle authentication requests sent back from google
 router.get("/auth/google/callback",
     passport.authenticate("google",{
-        successRedirect: "/",
+        successRedirect: "/dashboard.html",
         failureRedirect: "/login"
     })
 )

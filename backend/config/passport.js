@@ -59,7 +59,7 @@ passport.use(
 
             const email = profile.emails?.[0]
 
-            if (!email.value || email.verified !== true) {
+            if (!email?.value || email.verified !== true) {
                 return done(null,false, {
                     message: "Verfied Email Required"
                 })

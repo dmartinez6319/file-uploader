@@ -60,6 +60,41 @@ export const requireFolderOwner = async (req,res,next) => {
     }
 }
 
-export const requireFileOwner = (req,res,next) => {
+export const requireFileOwner = async (req,res,next) => {
+
+    const fileId = Number(req.params.id)
+
+            if (!Number.isInteger(fileId) || fileId <= 0) {
+            return res.status(400).json({
+                message: "Invalid file ID"
+            })
+        }
+
+    try {
+
+        const file = await prisma.file.findUnique({
+            where: {
+                id: fileId
+            },
+            include: {
+                folder: true
+            }
+        })
+
+        if (!file) {
+            return res.status(404).json({message: "File not found"})
+        }
+
+        if (file.folder.user_id !== req.user.id){
+            return res.status(403).json({message: "Forbidden"})
+        }
+
+        req.file = file
+
+        next()
+
+    } catch (e) {
+        return next(e)
+    }
 
 }
