@@ -23,10 +23,11 @@ app.use(passport.session());
 
 // Routers
 import authRouter from "./routes/authRouter.js"
-
+import folderRouter from "./routes/folderRouter.js"
 
 
 app.use("/",authRouter)
+app.use("/api/folders",folderRouter)
 app.use(express.static (path.join(import.meta.dirname,'../frontend/public'))) // automatically serve public files
 
 

@@ -65,7 +65,7 @@ export const signup = async (req,res, next) => {
 }
 
 export const login =  passport.authenticate("local",{
-    successRedirect: "/",
+    successRedirect: "/dashboard.html",
     failureRedirect: "/login",
     failureMessage: true
 })
