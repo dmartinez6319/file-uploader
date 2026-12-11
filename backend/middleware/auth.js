@@ -37,6 +37,9 @@ export const requireFolderOwner = async (req,res,next) => {
         const folder = await prisma.folder.findUnique({
             where: {
                 id: folderId
+            },
+            include: {
+                files: true
             }
         })
 

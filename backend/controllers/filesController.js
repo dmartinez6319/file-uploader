@@ -72,21 +72,28 @@ export const uploadFile = async (req,res,next) => {
 
 }
 
-export const deleteFile = async (req,res,next) => {
+export const deleteFileHelper = async (file) => {
 
     try {
-        await unlink(req.file.storage_path)
+        await unlink(file.storage_path)
     } catch (e) {
         if (e.code !== "ENOENT") {
             throw e
         }
     }
 
-    const file = await prisma.file.delete({
+    const deletedFile = await prisma.file.delete({
         where: {
-            id: req.file.id
+            id: file.id
         }
     })
+
+}
+
+export const deleteFile = async (req,res,next) => {
+
+
+    await deleteFileHelper(req.file)
 
     res.status(204).end()
 

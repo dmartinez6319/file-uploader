@@ -4,6 +4,7 @@
  */
 
 import {prisma} from "../lib/prisma.js"
+import { deleteFileHelper } from "./filesController.js"
 
 // GET Method
 export const getFolder = async (req,res,next) => {
@@ -71,6 +72,16 @@ export const createFolder = async (req,res,next) => {
 export const deleteFolder = async (req,res,next) => {
 
     try {
+
+        if (req.folder.files?.[0]){
+
+            for (let i = 0; i < req.folder.files.length;i++){
+
+               await deleteFileHelper(req.folder.files[i])
+
+            }
+
+        }
 
         const folder = await prisma.folder.delete({
             where: {
