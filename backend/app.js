@@ -12,9 +12,21 @@ app.use(express.urlencoded({extended:true})) // able to parse req body
 app.use(express.json()) // Allows backend to receive JSON quests ex: fetch()
 
 app.use(session({
+    cookie: {
+        maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+    },
+    name: "USER-SEC",
     secret: process.env.SESSION_SECRET,
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false,
+    store: new PrismaSessionStore(
+        prisma,
+        {
+            checkPeriod: 2 * 60 * 1000,
+            dbRecordIdIsSessionId: true,
+            dbRecordIdFunction: undefined
+        }
+    )
 }))
 
 
@@ -25,6 +37,7 @@ app.use(passport.session());
 import authRouter from "./routes/authRouter.js"
 import folderRouter from "./routes/folderRouter.js"
 import filesRouter from "./routes/filesRouter.js"
+import { PrismaSessionStore } from "@quixo3/prisma-session-store";
 
 app.use("/",authRouter)
 app.use("/api/folders",folderRouter)
