@@ -13,3 +13,35 @@ export const validateFileAndFolderName = [
         .isLength({min: 1, max: 255})
         .withMessage("Name must be between 1-255 characters")
 ]
+
+export const validateSignUp = [
+    body("username")
+        .isString()
+        .withMessage("Username must be a string")
+        .bail()
+        .trim()
+        .isAlphanumeric()
+        .withMessage("Username must be alphanumeric")
+        .bail()
+        .isLength({min: 1, max: 255}),
+    body("password")
+        .hide()
+        .isString()
+        .bail()
+        .withMessage("Password must be a string")
+        .isLength({min: 3})
+        .withMessage("Password must be atleast 3 characters long")
+        .bail(),
+    body("confirmPassword")
+        .hide()
+        .custom((value, {req}) => {
+            return value === req.body.password
+        })
+        .withMessage("Passwords must match"),
+    body("email")
+        .isString()
+        .withMessage("Email must be a string")
+        .bail()
+        .isEmail()
+        .withMessage("Must be a valid email")
+]

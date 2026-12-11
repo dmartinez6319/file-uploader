@@ -3,6 +3,8 @@ const router = Router()
 
 import {getCurrentUser, getLoginPage, getSignupPage, login, logout, signup} from "../controllers/authController.js"
 import passport from "../config/passport.js"
+import { validateSignUp } from "../validators/authValidator.js"
+import { validate } from "../middleware/validate.js"
 
 // handle google oauth requests
 router.get("/auth/google", 
@@ -36,7 +38,7 @@ router.post("/login",login)
 router.get(["/sign_up","/signup"],getSignupPage)
 
 // client sends sign up info
-router.post(["/sign_up","/signup"],signup)
+router.post(["/sign_up","/signup"], validateSignUp, validate, signup)
 
 // logout router
 router.post("/logout",logout)
