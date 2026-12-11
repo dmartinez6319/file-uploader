@@ -3,6 +3,8 @@ import { createFolder, deleteFolder, getAllUserFolders, getFolder, renameFolder 
 import {requireAuth, requireFolderOwner} from "../middleware/auth.js"
 import { uploadFile } from "../controllers/filesController.js";
 import upload from "../config/multer.js"
+import { validateFileAndFolderName } from "../validators/authValidator.js";
+import { validate } from "../middleware/validate.js";
 
 const router = Router()
 
@@ -17,15 +19,15 @@ router.get("/", requireAuth, getAllUserFolders)
 // POST
 
 // create folder
-router.post("/",requireAuth,createFolder)
+router.post("/",requireAuth, validateFileAndFolderName ,validate, createFolder)
 
 // upload file into folder
-router.post("/:id/files",requireAuth,requireFolderOwner,upload.single("file"),uploadFile)
+router.post("/:id/files",requireAuth,requireFolderOwner, upload.single("file"),uploadFile)
 
 // PATCH
 
 // rename folder
-router.patch("/:id",requireAuth,requireFolderOwner,renameFolder)
+router.patch("/:id",requireAuth,requireFolderOwner,validateFileAndFolderName ,validate ,renameFolder)
 
 // DELETE
 
