@@ -3,8 +3,11 @@
  * @param {import("express").Response} res
  */
 
+import { randomUUID } from "node:crypto"
 import {prisma} from "../lib/prisma.js"
 import { unlink } from "node:fs/promises"
+import { supabase } from "../lib/supabase.js"
+import e from "express"
 
 
 export const getFile = (req,res,next) => {
@@ -19,11 +22,20 @@ export const getFile = (req,res,next) => {
 
 }
 
-export const downloadFile = (req,res,next) => {
+export const downloadFile = async (req,res,next) => {
 
-    console.log(req.file)
-    console.log(req.file.storage_path)
-    res.download(req.file.storage_path,req.file.name)
+    const {data, error} = await supabase
+        .storage
+        .from("user-files")
+        .createSignedUrl(req.file.storage_path,60,{
+            download: req.file.name
+        })
+
+    if (error){
+        return next(error)
+    }
+
+    res.redirect(data.signedUrl)
 
 }
 
@@ -33,7 +45,20 @@ export const uploadFile = async (req,res,next) => {
         return res.status(400).json({message: "No file uploaded"})
     }
 
-    console.log(req.file)
+
+    const storagePath = `${req.user.id}/${randomUUID()}`
+
+    // upload the actual file to supabase
+    const {error} = await supabase.storage
+        .from("user-files")
+        .upload(storagePath,req.file.buffer, {
+            contentType: req.file.mimetype,
+            upsert: false
+        })
+
+        if (error){
+            return next(error)
+        }
 
     let file
 
@@ -44,7 +69,7 @@ export const uploadFile = async (req,res,next) => {
             folder_id: req.folder.id,
             mime_type: req.file.mimetype,
             name: req.file.originalname,
-            storage_path: req.file.path,
+            storage_path: storagePath,
             size: req.file.size
 
         }
@@ -52,8 +77,16 @@ export const uploadFile = async (req,res,next) => {
 
     } catch (e) {
 
+        // Remove the uploaded file if prisma fails
         try {
-            await unlink(req.file.path)
+            const { error } = await supabase.storage
+            .from("user-files")
+            .remove([storagePath])
+
+            if (error) {
+                throw error
+            }
+            
         } catch (cleanupError) {
             console.error("Failed to remove uploaded file", cleanupError)
         }
@@ -74,13 +107,17 @@ export const uploadFile = async (req,res,next) => {
 
 export const deleteFileHelper = async (file) => {
 
-    try {
-        await unlink(file.storage_path)
-    } catch (e) {
-        if (e.code !== "ENOENT") {
-            throw e
-        }
+
+
+    const {error} = await supabase.storage
+        .from("user-files")
+        .remove([file.storage_path])
+        
+    if (error) {
+        throw error
     }
+
+
 
     const deletedFile = await prisma.file.delete({
         where: {

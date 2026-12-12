@@ -1,23 +1,6 @@
 import multer from "multer"
-import { randomUUID } from "node:crypto"
-import path from "node:path"
-import { mkdirSync } from "node:fs"
 
-
-const uploadPath = path.join(import.meta.dirname, "../../uploads")
-mkdirSync(uploadPath, { recursive: true })
-
-const storage = multer.diskStorage({
-
-    destination: (req, file, cb) => {
-        cb(null, uploadPath)
-    },
-
-    filename: (req, file, cb) => {
-        cb(null, randomUUID())
-    }
-
-})
+const storage = multer.memoryStorage()
 
 const invalidFilename = new Error("Filename must be 1 to 255 characters, contain no control characters, and cannot be . or ..")
 
