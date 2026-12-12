@@ -1,128 +1,99 @@
-const params = new URLSearchParams(window.location.search)
-const folderId = params.get("id")
-const fileContainer = document.getElementById("file-container")
-const folderInfo = document.getElementById("folder-info")
+import { element, request } from "./api.js"
 
-const uploadBtn = document.getElementById("upload-file-btn")
+const folderId = new URLSearchParams(window.location.search).get("id")
+const folderUrl = `/api/folders/${encodeURIComponent(folderId)}`
+const list = document.getElementById("file-container")
+const state = document.getElementById("file-state")
+const count = document.getElementById("file-count")
+const pageError = document.getElementById("page-error")
+const uploadButton = document.getElementById("upload-file-btn")
 const fileInput = document.getElementById("file-input")
 
-let getFolderContent
+function formatSize(bytes) {
+    if (bytes < 1024) return `${bytes} B`
+    if (bytes < 1024 ** 2) return `${(bytes / 1024).toFixed(1)} KB`
+    return `${(bytes / 1024 ** 2).toFixed(1)} MB`
+}
 
-const populateFileContainer = async (files) => {
+function fileRow(file) {
+    const row = element("li", "flex flex-wrap items-center justify-between gap-3 p-4 sm:px-5")
+    const icon = element("span", "grid size-9 shrink-0 place-items-center rounded-sm bg-blue-100 text-blue-800 before:h-[17px] before:w-[13px] before:rounded-xs before:border-2")
+    icon.setAttribute("aria-hidden", "true")
+    const summary = element("div", "flex min-w-0 flex-1 items-center gap-3")
+    const details = element("div", "min-w-0 break-words")
+    details.append(element("p", "font-medium", file.name), element("p", "text-sm text-slate-600", formatSize(file.size)))
+    summary.append(icon, details)
 
-    fileContainer.replaceChildren()
-
-    files.forEach((item) => {
-        const fileDiv = document.createElement("div")
-        const nameTag = document.createElement("p")
-        const mimeTypeTag = document.createElement("p")
-
-        const deleteButton = document.createElement("button")
-        const downloadLink = document.createElement("a")
-
-        deleteButton.textContent = "Delete"
-        downloadLink.textContent = "Download"
-
-        downloadLink.href = `/api/files/${item.id}/download`
-
-        deleteButton.addEventListener(("click") ,async () => {
-
-            try {
-                const response = await fetch(`/api/files/${item.id}`,{
-                    method: "DELETE"
-                })
-
-                if (!response.ok){
-                    console.log("Error deleting file")
-                    return
-                }
-
-                await getFolderContent()
-
-
-            } catch (e) {
-                console.log(e)
-            }
-
-        })
-
-
-        nameTag.textContent = item.name
-        mimeTypeTag.textContent = item.mime_type
-
-        fileDiv.appendChild(nameTag)
-        fileDiv.appendChild(mimeTypeTag)
-        fileDiv.appendChild(deleteButton)
-        fileDiv.appendChild(downloadLink)
-        fileContainer.appendChild(fileDiv)
+    const actions = element("div", "flex flex-wrap items-center gap-2")
+    const download = element("a", "inline-flex min-h-10 items-center justify-center rounded-sm px-3 py-2 text-sm font-medium transition-colors hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-55 border border-slate-400", "Download")
+    download.href = `/api/files/${file.id}/download`
+    download.setAttribute("aria-label", `Download ${file.name}`)
+    const remove = element("button", "inline-flex min-h-10 items-center justify-center rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-55 text-red-700 hover:bg-red-50", "Delete")
+    remove.setAttribute("aria-label", `Delete ${file.name}`)
+    remove.addEventListener("click", async () => {
+        if (!window.confirm(`Delete “${file.name}”?`)) return
+        pageError.textContent = ""
+        remove.disabled = true
+        try {
+            await request(`/api/files/${file.id}`, { method: "DELETE" }, "Could not delete the file.")
+            await loadFiles()
+        } catch (error) {
+            pageError.textContent = error.message
+        } finally {
+            remove.disabled = false
+        }
     })
-
+    actions.append(download, remove)
+    row.append(summary, actions)
+    return row
 }
 
-getFolderContent = async () => {
-
-    try {
-
-        const response = await fetch(`/api/folders/${folderId}`)
-
-        if (!response.ok){
-            console.log("Error getting folder")
-            return
-        }
-
-        const folderData = await response.json()
-
-        const files = folderData.files
-
-        folderInfo.textContent = folderData.name
-        populateFileContainer(files)
-
-    } catch (e) {
-        console.error(e)
-    }
-
+async function loadFiles() {
+    const response = await request(folderUrl, undefined, "Could not open this folder.")
+    const folder = await response.json()
+    document.getElementById("folder-info").textContent = folder.name
+    document.title = `${folder.name} · File Uploader`
+    count.textContent = `${folder.files.length} ${folder.files.length === 1 ? "file" : "files"}`
+    list.replaceChildren(...folder.files.map(fileRow))
+    state.hidden = folder.files.length > 0
+    state.textContent = "No files yet. Upload a file to get started."
 }
 
-const uploadFile = async (formData) => {
-
-    try {
-
-        const response = await fetch(`/api/folders/${folderId}/files`,{
-            method: "POST",
-            body: formData
-        })
-
-        if (!response.ok){
-            console.log("Error uploading file")
-            return
-        }
-
-        getFolderContent()
-
-    } catch (e) {
-        console.log(e)
-    }
-
-}
-
-uploadBtn.addEventListener("click", () => {
-    fileInput.click()
-})
-
-fileInput.addEventListener("change", () => {
+uploadButton.addEventListener("click", () => fileInput.click())
+fileInput.addEventListener("change", async () => {
     const file = fileInput.files[0]
-
+    fileInput.value = ""
     if (!file) return
 
-    const formData = new FormData()
-    formData.append("file",file)
-
-    fileInput.value = ""
-    uploadFile(formData)
-
-    console.log(file)
+    const body = new FormData()
+    body.append("file", file)
+    pageError.textContent = ""
+    uploadButton.disabled = true
+    uploadButton.textContent = "Uploading…"
+    try {
+        await request(`${folderUrl}/files`, { method: "POST", body }, "Could not upload the file.")
+        await loadFiles()
+    } catch (error) {
+        pageError.textContent = error.message
+    } finally {
+        uploadButton.disabled = false
+        uploadButton.textContent = "+ Upload file"
+    }
 })
 
+async function initialize() {
+    try {
+        if (!folderId || !/^[1-9][0-9]*$/.test(folderId)) throw new Error("Choose a folder from My folders.")
+        await loadFiles()
+        uploadButton.disabled = false
+    } catch (error) {
+        if (error.status === 401) {
+            window.location.replace("/login")
+            return
+        }
+        state.hidden = true
+        pageError.textContent = error.message
+    }
+}
 
-
-getFolderContent()
+initialize()

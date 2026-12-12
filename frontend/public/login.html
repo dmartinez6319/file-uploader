@@ -3,37 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Log in</title>
+    <title>Log in · File Uploader</title>
+    <link rel="stylesheet" href="/output.css">
+    <script type="module" src="/scripts/auth.js"></script>
 </head>
-<body>
-    <nav>
-        <div>
-            <a href="/">Home</a>
-        </div>
-        <div>
-            <a href="/login">Log in</a>
-            <a href="/sign_up">Sign Up</a>
-        </div>
-    </nav>
-    <div>
-        <div>
-            <form action="/login" method="post">
-                <div>
-                    <label for="username">Username</label>
-                    <input type="text" required name="username">
-                </div>
-                <div>
-                    <label for="password">Password</label>
-                    <input type="password" required name="password">
-                </div>
-                <button>Log in</button>
+<body class="min-h-screen bg-slate-200 text-slate-900 antialiased">
+    <header class="border-b border-slate-300 bg-slate-100"><nav class="mx-auto w-full max-w-5xl px-4 sm:px-8 flex min-h-16 flex-wrap items-center justify-between gap-2 py-2" aria-label="Main navigation">
+    <a class="text-xl font-semibold tracking-tight sm:text-2xl" href="/">File Uploader</a>
+    <div class="flex flex-wrap items-center gap-2"><a class="inline-flex min-h-10 items-center justify-center rounded-sm px-3 py-2 text-sm font-medium transition-colors hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-55" id="login" href="/login">Log in</a>
+    <a class="inline-flex min-h-10 items-center justify-center rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-55 bg-blue-600 text-white hover:bg-blue-700" id="sign-up" href="/sign_up">Sign up</a></div>
+</nav></header>
+    <main class="mx-auto w-full max-w-5xl px-4 sm:px-8 flex justify-center py-10 sm:py-16">
+        <section class="rounded-md border border-slate-300 bg-slate-50 w-full max-w-md p-5 sm:p-8">
+            <h1 class="wrap-break-word font-semibold tracking-tight mb-6 text-3xl">Log in</h1>
+            <form class="flex flex-col gap-3" action="/login" method="post" id="auth-form">
+                <label class="flex flex-col gap-1 text-sm font-medium" for="username">Username
+                    <input class="w-full rounded-sm border border-slate-400 bg-white px-3 py-2 focus:border-blue-600 focus:outline-2 focus:outline-blue-600" id="username" name="username" type="text" autocomplete="username" required>
+                </label>
+                <label class="flex flex-col gap-1 text-sm font-medium" for="password">Password
+                    <input class="w-full rounded-sm border border-slate-400 bg-white px-3 py-2 focus:border-blue-600 focus:outline-2 focus:outline-blue-600" id="password" name="password" type="password" autocomplete="current-password" required>
+                </label>
+                <p class="text-sm text-red-700 empty:hidden" id="auth-error" role="alert"></p>
+                <button class="inline-flex min-h-10 items-center justify-center rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-55 bg-blue-600 text-white hover:bg-blue-700" type="submit">Log in</button>
             </form>
-        </div>
-        <div><hr><h3>OR</h3><hr></div>
-        <div>
-            <a href="/auth/google">Continue with Google</a>
-        </div>
-    </div>
-    <footer></footer>
+            <p class="my-4 flex items-center gap-3 text-sm text-slate-600 before:h-px before:flex-1 before:bg-slate-300 after:h-px after:flex-1 after:bg-slate-300">or</p>
+            <a class="inline-flex min-h-10 items-center justify-center rounded-sm px-3 py-2 text-sm font-medium transition-colors hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-55 border border-slate-400 w-full" href="/auth/google">Continue with Google</a>
+            <p class="mt-4 text-center text-sm">New here? <a class="text-blue-700 underline-offset-4 hover:underline" href="/sign_up">Sign up</a></p>
+        </section>
+    </main>
 </body>
 </html>

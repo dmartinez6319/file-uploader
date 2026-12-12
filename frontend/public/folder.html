@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>File Uploader</title>
-    <script defer src="./scripts/folder.js"></script>
+    <title>Folder · File Uploader</title>
+    <link rel="stylesheet" href="/output.css">
+    <script type="module" src="/scripts/folder.js"></script>
 </head>
-<body>
-    <nav id="navbar">
-        <div>
-            <a href="/dashboard.html">Home</a>
+<body class="min-h-screen bg-slate-200 text-slate-900 antialiased">
+    <header class="border-b border-slate-300 bg-slate-100"><nav class="mx-auto w-full max-w-5xl px-4 sm:px-8 flex min-h-16 flex-wrap items-center justify-between gap-2 py-2" aria-label="Main navigation">
+    <a class="text-xl font-semibold tracking-tight sm:text-2xl" href="/">File Uploader</a>
+    <div class="flex flex-wrap items-center gap-2"><a class="inline-flex min-h-10 items-center justify-center rounded-sm px-3 py-2 text-sm font-medium transition-colors hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-55" href="/dashboard.html">Folders</a><form action="/logout" method="post"><button class="inline-flex min-h-10 items-center justify-center rounded-sm px-3 py-2 text-sm font-medium transition-colors hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-55" type="submit">Log out</button></form></div>
+</nav></header>
+    <main class="mx-auto w-full max-w-5xl px-4 sm:px-8 space-y-5 py-9 sm:py-12">
+        <a class="text-blue-700 underline-offset-4 hover:underline" href="/dashboard.html">← My folders</a>
+        <div class="flex flex-wrap items-center justify-between gap-4 [&>div]:min-w-0">
+            <div><h1 class="wrap-break-word font-semibold tracking-tight text-3xl sm:text-4xl" id="folder-info">Folder</h1><p class="text-sm text-slate-600" id="file-count"></p></div>
+            <button class="inline-flex min-h-10 items-center justify-center rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-55 bg-blue-600 text-white hover:bg-blue-700" type="button" id="upload-file-btn" disabled>+ Upload file</button>
+            <input type="file" id="file-input" hidden>
         </div>
-    </nav>
-    <h1 id="folder-info">Folder Name</h1>
-    <div>
-        <h3>File Uploader</h3>
-        <button id="upload-file-btn">Upload</button>
-        <input type="file" id="file-input" hidden>
-    </div>
-    <div>
-        <div id="file-container">
-            
-        </div>
-    </div>
+        <p id="page-error" class="text-sm text-red-700 empty:hidden" role="alert"></p>
+        <p id="file-state" class="rounded-md border border-slate-300 bg-slate-50 border-dashed px-5 py-10 text-center text-slate-600" role="status">Loading files…</p>
+        <ul id="file-container" class="rounded-md border border-slate-300 bg-slate-50 divide-y divide-slate-200 empty:hidden" aria-label="Files"></ul>
+    </main>
 </body>
 </html>
