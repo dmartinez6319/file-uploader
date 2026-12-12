@@ -14,19 +14,48 @@ const storage = multer.diskStorage({
     },
 
     filename: (req, file, cb) => {
-        const uniqueName = randomUUID()
-        const extension = path.extname(file.originalname)
-
-        cb(null, uniqueName + extension)
+        cb(null, randomUUID())
     }
 
 })
+
+const invalidFilename = new Error("Filename must be 1 to 255 characters, contain no control characters, and cannot be . or ..")
+
+const maxFileSizeMiB = 10
 
 const upload = multer({
     storage,
+    fileFilter: (req, file, cb) => {
+        const name = file.originalname
+        const trimmedName = name.trim()
+        if (!trimmedName || [...name].length > 255 || /\p{Cc}/u.test(name) ||
+            trimmedName === "." || trimmedName === "..") {
+            return cb(invalidFilename)
+        }
+
+        cb(null, true)
+    },
     limits: {
-        fileSize: 10 * 1024 * 1024
+        fileSize: maxFileSizeMiB * 1024 * 1024
     }
 })
 
-export default upload
+const receiveFile = upload.single("file")
+
+export default function uploadSingleFile(req, res, next) {
+    receiveFile(req, res, (error) => {
+        if (error === invalidFilename) {
+            return res.status(400).json({
+                errors: [{ path: "file", msg: error.message }]
+            })
+        }
+
+        if (error instanceof multer.MulterError && error.code === "LIMIT_FILE_SIZE") {
+            return res.status(413).json({
+                errors: [{ path: "file", msg: `File is too large. The limit is ${maxFileSizeMiB} MiB.` }]
+            })
+        }
+
+        next(error)
+    })
+}

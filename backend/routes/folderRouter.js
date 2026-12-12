@@ -2,7 +2,7 @@ import { Router } from "express";
 import { createFolder, deleteFolder, getAllUserFolders, getFolder, renameFolder } from "../controllers/folderController.js";
 import {requireAuth, requireFolderOwner} from "../middleware/auth.js"
 import { uploadFile } from "../controllers/filesController.js";
-import upload from "../config/multer.js"
+import uploadSingleFile from "../config/multer.js"
 import { validateFileAndFolderName } from "../validators/authValidator.js";
 import { validate } from "../middleware/validate.js";
 
@@ -22,7 +22,7 @@ router.get("/", requireAuth, getAllUserFolders)
 router.post("/",requireAuth, validateFileAndFolderName ,validate, createFolder)
 
 // upload file into folder
-router.post("/:id/files",requireAuth,requireFolderOwner, upload.single("file"),uploadFile)
+router.post("/:id/files",requireAuth,requireFolderOwner, uploadSingleFile,uploadFile)
 
 // PATCH
 

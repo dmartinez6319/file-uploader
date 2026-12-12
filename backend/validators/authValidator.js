@@ -45,3 +45,19 @@ export const validateSignUp = [
         .isEmail()
         .withMessage("Must be a valid email")
 ]
+
+export const validateLogin = [
+    body("username")
+        .isString()
+        .withMessage("Username must be a string")
+        .bail()
+        .notEmpty({ ignore_whitespace: true })
+        .withMessage("Username is required"),
+    body("password")
+        .hide()
+        .isString()
+        .withMessage("Password must be a string")
+        .bail()
+        .notEmpty()
+        .withMessage("Password is required")
+]
