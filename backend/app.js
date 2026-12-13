@@ -6,7 +6,7 @@ import passport from "./config/passport.js";
 import session from "express-session"
 
 const app = express()
-const PORT = process.env.PORT || 3000
+
 
 app.use(express.urlencoded({extended:true})) // able to parse req body
 app.use(express.json()) // Allows backend to receive JSON quests ex: fetch()
@@ -54,9 +54,4 @@ app.use((e, req,res, next) => {
 
 })
 
-app.listen(PORT, (e) => {
-
-    if (e) {throw e}
-    console.log(`Listening on http://localhost:${PORT}`)
-
-})
+export default app
