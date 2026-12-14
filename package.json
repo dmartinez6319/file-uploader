@@ -22,7 +22,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "start:test": "node --env-file=.env.test backend/server.js",
-    "test:e2e": "dotenv -e .env.test -o -- playwright test"
+    "test:e2e": "dotenv -e .env.test -o -- playwright test",
+    "build": "prisma generate --config prisma7.config.js && npm run build:css"
+
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
