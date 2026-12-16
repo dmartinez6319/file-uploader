@@ -21,8 +21,9 @@
     "build:css": "tailwindcss -i ./frontend/input.css -o ./frontend/public/output.css --minify",
     "test": "vitest run",
     "test:watch": "vitest",
-    "start:test": "node --env-file=.env.test backend/server.js",
-    "test:e2e": "dotenv -e .env.test -o -- playwright test",
+    "start:test": "node --env-file-if-exists=.env.test backend/server.js",
+    "test:e2e": "dotenv-cli -e .env.test -o -- playwright test tests/e2e",
+    "test:integration": "npx playwright test tests/integration",
     "build": "prisma generate --config prisma7.config.js && npm run build:css"
 
   },
