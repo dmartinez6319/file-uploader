@@ -52,7 +52,7 @@ E[(Supabase Storage SDK)] --> H[Private File Bucket]
 ```
 
 ## Database Schema ##
-<img width="832" height="366" alt="image" src="https://github.com/user-attachments/assets/6dfa4f82-34e9-41e5-9be5-f98ab3229753" />
+<img width="560" height="829" alt="Screenshot 2026-12-16 020959" src="https://github.com/user-attachments/assets/3fe6e3a0-9051-4eca-be63-3b3e0ef2baef" />
 
 ## Project Setup ##
 ### 1. Clone and install ###
