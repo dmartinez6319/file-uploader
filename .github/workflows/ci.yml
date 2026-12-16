@@ -81,10 +81,77 @@ jobs:
             - name: Generate Prisma client
               run: npx prisma generate --config prisma7.config.js
 
+            - name: Check test resources
+              run: node tests/setup/checkTestEnvironment.js
+
             - name: Apply database migrations
               run: npx prisma migrate deploy --config prisma7.config.js
 
             - name: Run integration tests
-              run: npm run test:integration 
+              run: npm run test:integration:ci
 
+    e2e-tests:
+        runs-on: ubuntu-latest
+
+        services:
+            postrgres:
+                image: postgres:17
+
+
+                env:
+                    POSTGRES_USER: postgres
+                    POSTGRES_PASSWORD: testpassword
+                    POSTGRES_DB: file_uploader_test
+
+
+                ports:
+                    - 5432:5432
+
+                options: >-
+                    --health-cmd pg_isready
+                    --health-interval 10s
+                    --health-timeout 5s
+                    --health-retries 5
+
+
+        env:
+            NODE_ENV: test
+            PORT: 3001
+            DATABASE_URL: postgresql://postgres:testpassword@localhost:5432/file_uploader_test
+            SESSION_SECRET: ci-test-session-secret
+
+            SUPABASE_URL: ${{ secrets.TEST_SUPABASE_URL }}
+            SUPABASE_SECRET_KEY: ${{ secrets.TEST_SUPABASE_SECRET_KEY }}
+
+            GOOGLE_CLIENT_ID: dummy-client-id
+            GOOGLE_CLIENT_SECRET: dummy-client-secret
+            GOOGLE_CALLBACK_URL: http://localhost:3001/auth/google/callback
+
+        steps:
+            - name: Checkout repo
+              uses: actions/checkout@v4
+
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                node-version: 24
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Generate Prisma client
+              run: npx prisma generate --config prisma7.config.js
+
+            - name: Check test resources
+              run: node tests/setup/checkTestEnvironment.js
+
+            - name: Apply database migrations
+              run: npx prisma migrate deploy --config prisma7.config.js
+
+            - name: Install Chromium
+              run: npx playwright install --with-deps chromium
+
+            - name: Run e2e tests
+              run: npm run test:e2e:ci
 

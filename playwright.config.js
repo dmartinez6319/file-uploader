@@ -1,13 +1,8 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
+import { checkTestEnvironment } from './tests/setup/checkTestEnvironment.js';
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+checkTestEnvironment();
 
 /**
  * @see https://playwright.dev/docs/test-configuration
