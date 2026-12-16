@@ -2,7 +2,7 @@
 <!-- About the project -->
 <h3 align="center">File Uploader</h3>
     <p align="center">
-  <b><a href="https://file-uploader-2hg6.onrender.com/" >https://file-uploader-2hg6.onrender.com/</a></b>
+  <b><a href="https://file-uploader-2hg6.onrender.com/ target="_blank"" >https://file-uploader-2hg6.onrender.com/</a></b>
   </p>
 A full-stack cloud file storage application inspired by Google Drive. Users can create accounts, organize files into folders, and upload, download, and delete files or folders through a web interface.
 
